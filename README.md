@@ -15,22 +15,29 @@ Lua -> local text files (experimental)
 
 ## Repository
 
+The canonical source files match the tested standalone mod layout:
+
 | File | Purpose |
 | --- | --- |
-| [server.gsc](server.gsc) | Server test, packet transmission, acknowledgement and XP transaction |
-| [ZRBridgeTest.lua](ZRBridgeTest.lua) | LUI factories, packet decoding, identity checks and local persistence |
+| [scripts/zm/bridge_test/server.gsc](scripts/zm/bridge_test/server.gsc) | Server startup, event packets, Steam identity and XP transactions |
+| [scripts/zm/bridge_test/client.csc](scripts/zm/bridge_test/client.csc) | Client startup, CSC/Lua model echo and LUI loader |
+| [ui/bridge_test/probe.lua](ui/bridge_test/probe.lua) | Lua menu factories, packet receiver, exact identity and two-slot local saves |
+| [ui/bridge_test/profile_menu.lua](ui/bridge_test/profile_menu.lua) | Mutators-style Steam profile and saved XP screen |
+| [ui/t6/lobby/lobbymenubuttons.lua](ui/t6/lobby/lobbymenubuttons.lua) | Optional lobby button wrapper |
+| [zone_source/core_mod.zone](zone_source/core_mod.zone) | Core Lua asset registration |
+| [zone_source/zm_mod.zone](zone_source/zm_mod.zone) | Zombies GSC/CSC script registration |
 
-A matching CSC script is required for the CSC-specific tests; it is not included in this snapshot.
+The root `server.gsc` and `ZRBridgeTest.lua` copies are retained for existing users; use the canonical paths above when building a mod.
 
 ## Getting started
 
-1. Install Black Ops III and its Mod Tools.
-2. Add the GSC source to your mod's scripts and register it in your existing script/zone configuration.
-3. Include the Lua source in your mod's LUI assets and load it after CoD, LUI and Engine are available. The script registers the `ZRBTBridgeProbe` and `ZRBTClientProbe` menu factories.
-4. Include the matching CSC integration if testing client models and echo.
-5. Build and link your mod, then start a Zombies test match. Inspect the diagnostic overlay.
+1. Create a fresh Zombies mod in your installed Black Ops III Mod Tools.
+2. Copy the bridge-specific source and register both server GSC and client CSC.
+3. Apply the loader hooks and optional lobby menu changes in the [integration guide](docs/INTEGRATION.md).
+4. Configure the Workshop ID and ensure its save directory exists.
+5. Compile/link core_mod and zm_mod, restart BO3, load the test mod, and start a disposable solo match.
 
-Exact asset paths and loader integration depend on your mod's existing build configuration.
+The repository deliberately excludes stock BO3 source and bytecode, compiled fastfiles, and personal save files. The integration guide shows the exact changes to apply to your own installed loader and lobby files. Both core and Zombies zone recipes must be merged with your project.
 
 ## Usage examples
 
@@ -122,4 +129,4 @@ If file creation fails, check the target directory, Lua IO availability and engi
 
 ## Status and limitations
 
-Experimental v0.11 snapshot. Earlier in-game testing demonstrated bridge communication and identity checks, but local writes failed. Successful v0.11 persistence across restarts has not yet been verified. No automatic directory creation, Steam Cloud integration or migration from earlier DAT files is provided. Use disposable test data only.
+Experimental v0.11 snapshot. The standalone native test demonstrated bridge communication, identity checks and a successful 100 XP save. Repeated restart, multi-account and multiplayer persistence require separate verification. No automatic directory creation, Steam Cloud integration or migration from earlier DAT files is provided. Use disposable test data only.

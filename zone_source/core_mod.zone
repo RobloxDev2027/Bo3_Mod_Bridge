@@ -1,0 +1,13 @@
+>mode,core
+>type,common
+#include "core_mod.class"
+
+rawfile,mod.cfg
+rawfile,cp_mod.cfg
+rawfile,mp_mod.cfg
+rawfile,zm_mod.cfg
+rawfile,ui/bridge_test/probe.lua
+rawfile,ui/bridge_test/profile_menu.lua
+rawfile,ui/t6/lobby/lobbymenubuttons.lua
+rawfile,ui/t6/lobby/lobbymenubuttons_og.luac
+rawfile,ui/t6/lobby/lobbymenus.lua
